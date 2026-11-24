@@ -2,7 +2,7 @@
 
 A beginner-friendly personal task manager built as the practical project of a five-day **Introduction to Web Development**. The application is developed step by step, starting with a semantic HTML foundation on Day 1 and growing into a styled, interactive, and finally TypeScript-typed application by Day 5.
 
-> **Current status:** Day 3 — JavaScript and DOM manipulation. The application is fully interactive: tasks are dynamically rendered from application state, new tasks can be added with client-side validation, completion status can be toggled via checkboxes, tasks can be deleted, and empty-state messaging responds dynamically. Data persistence using Web Storage will be implemented on Day 4. See [Progressive Development Roadmap](#progressive-development-roadmap).
+> **Current status:** Day 4 — JavaScript and browser storage. Tasks are saved as JSON in Local Storage and restored on page load, so additions, completion changes, and deletions survive a refresh. See [Progressive Development Roadmap](#progressive-development-roadmap).
 
 ---
 
@@ -109,12 +109,16 @@ The document links to `styles.css` for styling and loads `app.js` with the `defe
   - **Task Deletion:** Delete button removes the task by its unique numeric ID and immediately re-renders the list.
   - **Empty-State Messaging:** Toggles the `#empty-message` element when zero tasks remain.
   - **Safe Rendering / XSS Prevention:** All user-supplied text is inserted safely via `textContent` rather than `innerHTML`.
+- **Persistence (Day 4):**
+  - **JSON and Local Storage:** Tasks are serialised with `JSON.stringify()` and stored under `task-manager.tasks`.
+  - **Restore on load:** Saved tasks are parsed when the app starts; the starter list is used only when no saved value exists.
+  - **Save after changes:** Adding, completing, or deleting a task writes the updated list to storage.
+  - **Storage error handling:** Invalid saved JSON or unavailable/full browser storage is handled with a console message and the app continues with in-memory tasks.
 
 ### Not implemented yet
 
 These behaviours are part of the project plan but are **not** present in the code:
 
-- Saving tasks in the browser with Web Storage / LocalStorage (Day 4 Advanced JavaScript).
 - Object-oriented patterns and task class modeling (Day 4 Advanced JavaScript).
 - TypeScript typing and compilation (Day 5 TypeScript).
 
@@ -216,7 +220,7 @@ The project is built incrementally. The table separates what is complete from wh
 | **Day 1** | HTML5 | Semantic structure and forms | Page header, add-task form, task list container, footer | **Completed** |
 | **Day 2** | CSS | Layout, colour, typography, responsiveness | Stylesheet, Flexbox layout, CSS variables, priority colours, hover and focus states, responsive behaviour | **Completed** |
 | **Day 3** | JavaScript | Programming fundamentals and the DOM | Reading form values, preventing default submission, creating task elements, event handling, basic task interactions | **Completed** |
-| **Day 4** | Advanced JavaScript | Data modelling and persistence | Arrays and objects for tasks, JSON serialisation, Web Storage, object-oriented structure, completion and deletion | Planned |
+| **Day 4** | Advanced JavaScript | Data modelling and persistence | Arrays and objects for tasks, JSON serialisation, Local Storage persistence, object-oriented structure | In progress |
 | **Day 5** | TypeScript | Static typing | TypeScript setup, typed task models, typed functions, DOM type annotations, migration of the JavaScript logic | Planned |
 
 ### What each day adds
@@ -230,13 +234,13 @@ A stylesheet (`styles.css`) is connected to `index.html`. It establishes a desig
 **Day 3 — JavaScript (complete)**
 Interactive logic is implemented in `app.js`. Application state is tracked in a structured `tasks` array. A `renderTasks()` function builds cards dynamically with DOM methods, user input is validated on submit with inline error alerts, checkboxes toggle completion state, task cards can be deleted, and the empty-state message automatically reflects list emptiness.
 
-**Day 4 — Advanced JavaScript (planned)**
-Tasks will become structured objects stored in an array. Learners will serialise that data with JSON, save and restore it using the browser's storage APIs, and reorganise the code using object-oriented principles so that task behaviour lives with the task data. Completion and deletion will be added here.
+**Day 4 — Advanced JavaScript (in progress)**
+Tasks are structured objects stored in an array. The app serialises that array as JSON in Local Storage, restores it on load, and saves after additions, completion changes, and deletions. Parsing and storage operations are guarded so malformed data or storage errors do not stop the app from opening. Class-based refactoring and the cookie-based theme exercise from the Day 4 training notes remain planned.
 
 **Day 5 — TypeScript (planned)**
 The application logic will be migrated to TypeScript. Learners will define interfaces for task data, add parameter and return types, handle nullable DOM lookups, and use the compiler to catch mistakes before runtime.
 
-> Roadmap items are learning milestones. Day 1, Day 2, and Day 3 are reflected in the current code.
+> Roadmap items are learning milestones. Day 1, Day 2, Day 3, and Day 4 persistence are reflected in the current code.
 
 ## Learning Outcomes
 

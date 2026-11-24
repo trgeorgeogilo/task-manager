@@ -1,13 +1,13 @@
 /* ============================================================
    Personal Task Manager — app.js
-   Day 3 · JavaScript Fundamentals and DOM Manipulation
+   Day 4 · JavaScript and Browser Storage
    ------------------------------------------------------------
-   1.  Configuration and state
+   1.  Configuration and persistent state
    2.  Element references
    3.  Utilities
    4.  Validation and form feedback
    5.  Rendering
-   6.  Task actions (Add, Toggle, Delete)
+   6.  Task actions (Add, Toggle, Delete) and persistence
    7.  Event handlers
    8.  Initialisation
    ============================================================ */
@@ -20,11 +20,10 @@
 const PRIORITIES = ["low", "medium", "high"];
 const MAX_TITLE_LENGTH = 120;
 const MAX_DESCRIPTION_LENGTH = 300;
+const TASKS_STORAGE_KEY = "task-manager.tasks";
 
-let nextId = 4;
-
-/* Initial seed data reflecting the concept design */
-let tasks = [
+/* Starter data is used only when this browser has no saved task list. */
+const starterTasks = [
   {
     id: 1,
     title: "Finish report",
@@ -50,6 +49,33 @@ let tasks = [
     completed: false
   }
 ];
+
+function loadTasks() {
+  try {
+    const savedTasks = localStorage.getItem(TASKS_STORAGE_KEY);
+    if (savedTasks === null) return starterTasks;
+
+    const parsedTasks = JSON.parse(savedTasks);
+    if (!Array.isArray(parsedTasks)) {
+      throw new TypeError("Saved tasks must be an array.");
+    }
+    return parsedTasks;
+  } catch (error) {
+    console.warn("Could not load saved tasks; using starter tasks.", error);
+    return starterTasks;
+  }
+}
+
+let tasks = loadTasks();
+let nextId = tasks.reduce((largestId, task) => Math.max(largestId, task.id), 0) + 1;
+
+function saveTasks() {
+  try {
+    localStorage.setItem(TASKS_STORAGE_KEY, JSON.stringify(tasks));
+  } catch (error) {
+    console.error("Could not save tasks to browser storage.", error);
+  }
+}
 
 /* ------------------------------------------------------------
    2. Element references
@@ -238,6 +264,7 @@ function addTask(values) {
     completed: false
   });
 
+  saveTasks();
   renderTasks();
 }
 
@@ -248,11 +275,13 @@ function toggleTask(id) {
     return;
   }
   task.completed = !task.completed;
+  saveTasks();
   renderTasks();
 }
 
 function deleteTask(id) {
   tasks = tasks.filter((t) => t.id !== id);
+  saveTasks();
   renderTasks();
 }
 
