@@ -2,7 +2,7 @@
 
 A beginner-friendly personal task manager built as the practical project of a five-day **Introduction to Web Development**. The application is developed step by step, starting with a semantic HTML foundation on Day 1 and growing into a styled, interactive, and finally TypeScript-typed application by Day 5.
 
-> **Current status:** Day 4 — JavaScript and browser storage. Tasks are saved as JSON in Local Storage and restored on page load, so additions, completion changes, and deletions survive a refresh. See [Progressive Development Roadmap](#progressive-development-roadmap).
+> **Current status:** Day 5 — TypeScript project complete. Strictly typed task models and DOM logic compile from `src/` into browser-ready ES modules in `dist/`. Tasks continue to persist in Local Storage across page reloads.
 
 ---
 
@@ -67,23 +67,23 @@ By building this project, learners practise:
 
 ## Technologies Used
 
-Only the technologies below are present in the repository today.
+The project uses the following technologies and tools.
 
 | Technology | Role in the project | Status |
 | --- | --- | --- |
 | HTML5 | Page structure, semantic sections, and the task form | Implemented |
 | CSS3 | Visual design, design tokens, Flexbox/Grid layout, badges, responsive design | Implemented (`styles.css`) |
-| JavaScript (ES6+) | Dynamic DOM manipulation, form validation, event handling, state management | Implemented (`app.js`) |
-| JSON / Web Storage | Saving tasks between page reloads | Planned |
-| TypeScript | Typed version of the application logic | Planned |
+| TypeScript | Typed task models, task manager, and DOM interactions | Implemented (`src/`) |
+| JSON / Web Storage | Saving tasks between page reloads | Implemented (Local Storage) |
+| TypeScript compiler | Build TypeScript into browser JavaScript | Implemented (`tsconfig.json`) |
 
-**No build tools, package managers, frameworks, or third-party dependencies are used at this stage.** The project runs directly in a web browser.
+TypeScript is the only development dependency. There is no runtime framework or application bundler.
 
-The document links to `styles.css` for styling and loads `app.js` with the `defer` attribute for interactivity.
+The document links to `styles.css` and loads the compiled entry point at `dist/main.js` as an ES module.
 
 ## Features
 
-### Implemented today (Day 1, Day 2 & Day 3)
+### Implemented (Days 1–5)
 
 - **Structure & Forms (Day 1):**
   - Semantic HTML5 layout with `header`, `main`, `section`, and `footer`.
@@ -114,21 +114,26 @@ The document links to `styles.css` for styling and loads `app.js` with the `defe
   - **Restore on load:** Saved tasks are parsed when the app starts; the starter list is used only when no saved value exists.
   - **Save after changes:** Adding, completing, or deleting a task writes the updated list to storage.
   - **Storage error handling:** Invalid saved JSON or unavailable/full browser storage is handled with a console message and the app continues with in-memory tasks.
-
-### Not implemented yet
-
-These behaviours are part of the project plan but are **not** present in the code:
-
-- Object-oriented patterns and task class modeling (Day 4 Advanced JavaScript).
-- TypeScript typing and compilation (Day 5 TypeScript).
+- **TypeScript (Day 5):**
+  - **Typed data model:** `TaskData`, `NewTaskData`, and `TaskPriority` define task shapes and allowed priority values.
+  - **Class-based design:** `Task` owns task state and serialization; `TaskManager` handles the task collection and Local Storage.
+  - **Strict checking:** `tsconfig.json` enables strict TypeScript checks for the source files.
+  - **Compiled browser entry point:** TypeScript modules compile from `src/` to `dist/`, and `index.html` loads the result.
 
 ## Project Structure
 
 ```text
 task-manager/
-├── index.html          # Page structure: header, add-task form, task list, empty state, footer
-├── styles.css          # Design tokens, reset, two-column layout, cards, badges, responsive rules
-├── app.js              # Application state, validation, DOM rendering, and event handlers
+├── index.html          # Semantic page structure and compiled module entry point
+├── styles.css          # Design tokens, layout, cards, badges, responsive rules
+├── package.json        # Build scripts and TypeScript development dependency
+├── package-lock.json   # Locked dependency versions
+├── tsconfig.json       # Strict TypeScript compiler configuration
+├── src/
+│   ├── task.ts         # Task types, interface, class, and JSON conversion
+│   ├── task-manager.ts # Task collection and Local Storage persistence
+│   └── main.ts         # Typed form handling and DOM rendering
+├── dist/               # Compiled JavaScript loaded by the browser
 ├── README.md           # Project documentation (this file)
 └── images/
     └── concept.png     # Original Day 1 concept presented
@@ -138,21 +143,26 @@ task-manager/
 | --- | --- |
 | `index.html` | The single HTML page. Contains the semantic layout, form, and script/style links. |
 | `styles.css` | Complete stylesheet containing design tokens, two-column layout, cards, and responsive media queries. |
-| `app.js` | Interactive application logic: state array, validation, element creation, completion, deletion, and DOM updates. |
+| `src/task.ts` | Task data types, `Task` class, and conversion from saved JSON. |
+| `src/task-manager.ts` | `TaskManager` class and Local Storage persistence. |
+| `src/main.ts` | Typed form handling, validation, event registration, and DOM rendering. |
+| `dist/` | Compiled JavaScript modules generated by `npm run build`. |
+| `package.json` / `tsconfig.json` | Build commands, TypeScript dependency, and compiler settings. |
 | `images/concept.png` | The original concept image from Day 1. It is the design reference for later stages. |
 | `README.md` | Documentation covering the project, its structure, and its learning roadmap. |
 
-Additional files such as a stylesheet, JavaScript modules, and TypeScript configuration will be added as the training progresses. They are listed in the roadmap, not in the current structure.
+Edit TypeScript source in `src/` and rebuild instead of editing generated files in `dist/`.
 
 ## Getting Started
 
 ### Prerequisites
 
 - A modern web browser (Chrome, Firefox, Safari, or Edge).
-- A code editor such as Visual Studio Code — recommended for the Live Preview option, but not required.
+- Node.js and npm.
+- A code editor such as Visual Studio Code.
 - [Git](https://git-scm.com/) — only needed if you want to clone the repository.
 
-The project is entirely frontend. No server, runtime, package manager, or dependency installation is required to view it.
+The project is frontend-only. npm installs the TypeScript compiler and builds the browser JavaScript.
 
 ### Step 1 — Get the project
 
@@ -165,27 +175,28 @@ cd task-manager
 
 Alternatively, download the repository as a ZIP from GitHub and extract it.
 
-### Step 2 — Confirm the files
+### Step 2 — Install and build
 
-Your project folder should contain:
+Run these commands from the project folder:
 
-```text
-index.html
-README.md
-images/concept.png
+```bash
+npm install
+npm run build
 ```
+
+Use `npm run watch` to rebuild automatically while editing, or `npm run typecheck` to check types without generating JavaScript.
 
 ### Step 3 — Open the project
 
-Open `index.html` directly in a browser, or preview it inside VS Code. Both options are described in the next section.
+Serve `index.html` through a local development server, as described in the next section.
 
 ## How to Run the Project
 
-The application is plain HTML, so there is no build step and nothing to install. Choose either option below.
+Build the TypeScript source first, then serve the project over HTTP so the browser can load the JavaScript modules.
 
 ### Option A — Open the file in your browser
 
-Double-click `index.html` in your file manager, or drag it into a browser window. The page opens with a `file://` URL and works immediately.
+Use the VS Code Live Server or Live Preview extension and open its local URL. Opening `index.html` with a `file://` URL may block module imports.
 
 ### Option B — Preview it in VS Code
 
@@ -200,7 +211,7 @@ This option is convenient while developing, because you can edit the HTML and se
 
 ## How to Use the Application
 
-The current version is a structural prototype. You can explore the interface, but tasks are not yet saved.
+The application lets you add, complete, and delete tasks. Task data is saved in Local Storage so it remains available after reloading the page.
 
 1. Open the application using either option in [How to Run the Project](#how-to-run-the-project).
 2. In the **Add Task** section, enter a **Title**. This field is required.
@@ -209,19 +220,19 @@ The current version is a structural prototype. You can explore the interface, bu
 5. Optionally choose a **Due date**.
 6. Click **Add Task**.
 
-Because no JavaScript is connected to the form yet, submitting it does not create a task. The browser may reload the page, and the **My Tasks** list remains empty. This is expected at the Day 1 stage and is the first behaviour addressed during the JavaScript sessions.
+7. Tasks appear in **My Tasks**. Use the checkbox to mark a task complete or the × button to delete it.
 
 ## Progressive Development Roadmap
 
-The project is built incrementally. The table separates what is complete from what is planned.
+The project is built incrementally. The table shows the completed milestone for each day.
 
 | Day | Topic | Focus | Project work | Status |
 | --- | --- | --- | --- | --- |
 | **Day 1** | HTML5 | Semantic structure and forms | Page header, add-task form, task list container, footer | **Completed** |
 | **Day 2** | CSS | Layout, colour, typography, responsiveness | Stylesheet, Flexbox layout, CSS variables, priority colours, hover and focus states, responsive behaviour | **Completed** |
 | **Day 3** | JavaScript | Programming fundamentals and the DOM | Reading form values, preventing default submission, creating task elements, event handling, basic task interactions | **Completed** |
-| **Day 4** | Advanced JavaScript | Data modelling and persistence | Arrays and objects for tasks, JSON serialisation, Local Storage persistence, object-oriented structure | In progress |
-| **Day 5** | TypeScript | Static typing | TypeScript setup, typed task models, typed functions, DOM type annotations, migration of the JavaScript logic | Planned |
+| **Day 4** | Advanced JavaScript | Data modelling and persistence | Arrays and objects for tasks, JSON serialisation, Local Storage persistence | **Completed** |
+| **Day 5** | TypeScript | Static typing | Interfaces, typed classes and DOM logic, strict compiler configuration, compiled browser modules | **Completed** |
 
 ### What each day adds
 
@@ -232,15 +243,15 @@ The page is divided into meaningful regions using `header`, `main`, `section`, a
 A stylesheet (`styles.css`) is connected to `index.html`. It establishes a design token system using CSS custom properties (`:root`), two-column card layout, responsive containers, priority badges matching the concept design, interactive hover and active states, accessible focus indicators, and mobile adaptations.
 
 **Day 3 — JavaScript (complete)**
-Interactive logic is implemented in `app.js`. Application state is tracked in a structured `tasks` array. A `renderTasks()` function builds cards dynamically with DOM methods, user input is validated on submit with inline error alerts, checkboxes toggle completion state, task cards can be deleted, and the empty-state message automatically reflects list emptiness.
+Interactive logic was introduced in JavaScript and is now maintained in typed TypeScript modules. The app validates form input, renders task cards with DOM methods, toggles completion, deletes tasks, and updates the empty state.
 
-**Day 4 — Advanced JavaScript (in progress)**
-Tasks are structured objects stored in an array. The app serialises that array as JSON in Local Storage, restores it on load, and saves after additions, completion changes, and deletions. Parsing and storage operations are guarded so malformed data or storage errors do not stop the app from opening. Class-based refactoring and the cookie-based theme exercise from the Day 4 training notes remain planned.
+**Day 4 — Advanced JavaScript (complete)**
+Tasks are structured objects stored in an array. The app serialises that array as JSON in Local Storage, restores it on load, and saves after additions, completion changes, and deletions. Parsing and storage operations are guarded so malformed data or storage errors do not stop the app from opening.
 
-**Day 5 — TypeScript (planned)**
-The application logic will be migrated to TypeScript. Learners will define interfaces for task data, add parameter and return types, handle nullable DOM lookups, and use the compiler to catch mistakes before runtime.
+**Day 5 — TypeScript (complete)**
+The application logic is written in TypeScript across `src/task.ts`, `src/task-manager.ts`, and `src/main.ts`. Strict checks validate the task interfaces, class methods, form values, and DOM interactions; `npm run build` emits browser modules in `dist/`.
 
-> Roadmap items are learning milestones. Day 1, Day 2, Day 3, and Day 4 persistence are reflected in the current code.
+> The complete five-day project is reflected in the current code.
 
 ## Learning Outcomes
 
@@ -309,5 +320,5 @@ No license file is currently included in this repository. Licensing terms have n
 ---
 
 **Training:** Introduction to Web Development — five days
-**Project stage:** Day 3 — JavaScript and DOM manipulation
+**Project stage:** Day 5 — TypeScript and project completion
 **Repository:** [github.com/trgeorgeogilo/task-manager](https://github.com/trgeorgeogilo/task-manager)

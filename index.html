@@ -57,51 +57,7 @@
       <!-- Right Column: My Tasks List -->
       <section class="card task-list-section" id="task-list-section">
         <h2>My Tasks</h2>
-        <ul id="task-list" class="task-list">
-          <li class="task-item">
-            <div class="task-left">
-              <input type="checkbox" class="task-checkbox" aria-label="Mark Finish report as completed">
-              <div class="task-details">
-                <h3 class="task-title">Finish report</h3>
-                <time class="task-due" datetime="2026-11-20">Due 20 Nov</time>
-              </div>
-            </div>
-            <span class="task-priority priority-high">High</span>
-          </li>
-
-          <li class="task-item">
-            <div class="task-left">
-              <input type="checkbox" class="task-checkbox" aria-label="Mark Buy groceries as completed">
-              <div class="task-details">
-                <h3 class="task-title">Buy groceries</h3>
-                <time class="task-due" datetime="2026-11-22">Due 22 Nov</time>
-              </div>
-            </div>
-            <span class="task-priority priority-medium">Medium</span>
-          </li>
-
-          <li class="task-item">
-            <div class="task-left">
-              <input type="checkbox" class="task-checkbox" aria-label="Mark Call the bank as completed">
-              <div class="task-details">
-                <h3 class="task-title">Call the bank</h3>
-                <time class="task-due" datetime="2026-11-25">Due 25 Nov</time>
-              </div>
-            </div>
-            <span class="task-priority priority-low">Low</span>
-          </li>
-
-          <li class="task-item">
-            <div class="task-left">
-              <input type="checkbox" class="task-checkbox" aria-label="Mark Wash the dishes as completed">
-              <div class="task-details">
-                <h3 class="task-title">Wash the dishes</h3>
-                <time class="task-due" datetime="2026-11-25">Due 25 Nov</time>
-              </div>
-            </div>
-            <span class="task-priority priority-low">Low</span>
-          </li>
-        </ul>
+        <ul id="task-list" class="task-list"></ul>
 
         <!-- Empty state placeholder: shown when no tasks exist -->
         <p id="empty-message" class="empty-message" hidden>
@@ -116,7 +72,7 @@
     </footer>
   </div>
 
-  <script src="app.js" defer></script>
+  <script type="module" src="dist/main.js"></script>
 </body>
 
 </html>
