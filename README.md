@@ -2,7 +2,11 @@
 
 A beginner-friendly personal task manager built as the practical project of a five-day **Introduction to Web Development**. The application is developed step by step, starting with a semantic HTML foundation on Day 1 and growing into a styled, interactive, and finally TypeScript-typed application by Day 5.
 
-> **Current status:** Day 5 — TypeScript project complete. Strictly typed task models and DOM logic compile from `src/` into browser-ready ES modules in `dist/`. Tasks continue to persist in Local Storage across page reloads.
+> **Current status:** Day 5 — TypeScript project complete. Strictly typed task models and DOM logic compile from `frontend/src/` into browser-ready ES modules in `frontend/dist/`. Tasks continue to persist in Local Storage across page reloads.
+
+> **Series 2 structure:** The browser project lives in `frontend/`. Server-side work lives in
+> `backend/`, with separate folders for PHP (`backend/php/`), Node.js (`backend/nodejs/`)
+> and Python (`backend/python/`).
 
 ---
 
@@ -43,7 +47,7 @@ The goal is not only a working task manager, but a visible record of how a real 
 
 The concept below was presented on **Day 1** of the training and defines the visual and functional direction of the project.
 
-![Task Manager Project Concept](images/concept.png)
+![Task Manager Project Concept](frontend/assets/images/concept.png)
 
 The concept illustrates the intended end state: a header and description, an **Add Task** form with title, description, priority, and due date, an **Add Task** button, a task list with priority badges, and a footer.
 
@@ -72,14 +76,14 @@ The project uses the following technologies and tools.
 | Technology | Role in the project | Status |
 | --- | --- | --- |
 | HTML5 | Page structure, semantic sections, and the task form | Implemented |
-| CSS3 | Visual design, design tokens, Flexbox/Grid layout, badges, responsive design | Implemented (`styles.css`) |
-| TypeScript | Typed task models, task manager, and DOM interactions | Implemented (`src/`) |
+| CSS3 | Visual design, design tokens, Flexbox/Grid layout, badges, responsive design | Implemented (`frontend/css/styles.css`) |
+| TypeScript | Typed task models, task manager, and DOM interactions | Implemented (`frontend/src/`) |
 | JSON / Web Storage | Saving tasks between page reloads | Implemented (Local Storage) |
-| TypeScript compiler | Build TypeScript into browser JavaScript | Implemented (`tsconfig.json`) |
+| TypeScript compiler | Build TypeScript into browser JavaScript | Implemented (`frontend/tsconfig.json`) |
 
 TypeScript is the only development dependency. There is no runtime framework or application bundler.
 
-The document links to `styles.css` and loads the compiled entry point at `dist/main.js` as an ES module.
+The document links to `frontend/css/styles.css` and loads the compiled entry point at `frontend/dist/main.js` as an ES module.
 
 ## Features
 
@@ -93,7 +97,7 @@ The document links to `styles.css` and loads the compiled entry point at `dist/m
   - Empty-state placeholder element.
 - **Design & Layout (Day 2):**
   - Design system with CSS custom properties (`:root`) for colors, fonts, spacing, radii, and shadows.
-  - Two-column card layout on desktop matching `images/concept.png`.
+  - Two-column card layout on desktop matching `frontend/assets/images/concept.png`.
   - Sticky footer and responsive grid adapting cleanly to mobile screens (`@media (max-width: 768px)` and `480px`).
   - Card-based UI for form and task list with subtle borders and elevation.
   - Focus indicators (`:focus-visible` and custom focus rings) for keyboard accessibility.
@@ -117,41 +121,52 @@ The document links to `styles.css` and loads the compiled entry point at `dist/m
 - **TypeScript (Day 5):**
   - **Typed data model:** `TaskData`, `NewTaskData`, and `TaskPriority` define task shapes and allowed priority values.
   - **Class-based design:** `Task` owns task state and serialization; `TaskManager` handles the task collection and Local Storage.
-  - **Strict checking:** `tsconfig.json` enables strict TypeScript checks for the source files.
-  - **Compiled browser entry point:** TypeScript modules compile from `src/` to `dist/`, and `index.html` loads the result.
+  - **Strict checking:** `frontend/tsconfig.json` enables strict TypeScript checks for the source files.
+  - **Compiled browser entry point:** TypeScript modules compile from `frontend/src/` to `frontend/dist/`, and `frontend/index.html` loads the result.
 
 ## Project Structure
 
 ```text
 task-manager/
-├── index.html          # Semantic page structure and compiled module entry point
-├── styles.css          # Design tokens, layout, cards, badges, responsive rules
-├── package.json        # Build scripts and TypeScript development dependency
-├── package-lock.json   # Locked dependency versions
-├── tsconfig.json       # Strict TypeScript compiler configuration
-├── src/
-│   ├── task.ts         # Task types, interface, class, and JSON conversion
-│   ├── task-manager.ts # Task collection and Local Storage persistence
-│   └── main.ts         # Typed form handling and DOM rendering
-├── dist/               # Compiled JavaScript loaded by the browser
-├── README.md           # Project documentation (this file)
-└── images/
-    └── concept.png     # Original Day 1 concept presented
+├── frontend/
+│   ├── index.html          # Semantic page structure and compiled module entry point
+│   ├── css/
+│   │   └── styles.css      # Design tokens, layout, cards, badges, responsive rules
+│   ├── js/                 # Prepared for browser JavaScript written in later lessons
+│   ├── assets/
+│   │   └── images/
+│   │       └── concept.png # Original Day 1 concept presented
+│   ├── src/
+│   │   ├── task.ts         # Task types, interface, class, and JSON conversion
+│   │   ├── task-manager.ts # Task collection and Local Storage persistence
+│   │   └── main.ts         # Typed form handling and DOM rendering
+│   ├── dist/               # Compiled JavaScript loaded by the browser
+│   ├── package.json        # Build scripts and TypeScript development dependency
+│   ├── package-lock.json   # Locked dependency versions
+│   └── tsconfig.json       # Strict TypeScript compiler configuration
+├── backend/
+│   ├── README.md
+│   ├── php/                # Series 2A: README.md and Day 1 index.php
+│   ├── nodejs/             # Series 2B: prepared, no code written in Series 2A
+│   └── python/             # Series 2C: prepared, no code written in Series 2A
+├── README.md               # Project documentation (this file)
+└── .gitignore
 ```
 
 | Path | Description |
 | --- | --- |
-| `index.html` | The single HTML page. Contains the semantic layout, form, and script/style links. |
-| `styles.css` | Complete stylesheet containing design tokens, two-column layout, cards, and responsive media queries. |
-| `src/task.ts` | Task data types, `Task` class, and conversion from saved JSON. |
-| `src/task-manager.ts` | `TaskManager` class and Local Storage persistence. |
-| `src/main.ts` | Typed form handling, validation, event registration, and DOM rendering. |
-| `dist/` | Compiled JavaScript modules generated by `npm run build`. |
-| `package.json` / `tsconfig.json` | Build commands, TypeScript dependency, and compiler settings. |
-| `images/concept.png` | The original concept image from Day 1. It is the design reference for later stages. |
+| `frontend/index.html` | The single HTML page. Contains the semantic layout, form, and script/style links. |
+| `frontend/css/styles.css` | Complete stylesheet containing design tokens, two-column layout, cards, and responsive media queries. |
+| `frontend/src/task.ts` | Task data types, `Task` class, and conversion from saved JSON. |
+| `frontend/src/task-manager.ts` | `TaskManager` class and Local Storage persistence. |
+| `frontend/src/main.ts` | Typed form handling, validation, event registration, and DOM rendering. |
+| `frontend/dist/` | Compiled JavaScript modules generated by `npm run build`. |
+| `frontend/package.json` / `frontend/tsconfig.json` | Build commands, TypeScript dependency, and compiler settings. |
+| `frontend/assets/images/concept.png` | The original concept image from Day 1. It is the design reference for later stages. |
+| `backend/` | Server-side code for Series 2, with separate folders for PHP, Node.js and Python. |
 | `README.md` | Documentation covering the project, its structure, and its learning roadmap. |
 
-Edit TypeScript source in `src/` and rebuild instead of editing generated files in `dist/`.
+Edit TypeScript source in `frontend/src/` and rebuild instead of editing generated files in `frontend/dist/`.
 
 ## Getting Started
 
@@ -162,7 +177,7 @@ Edit TypeScript source in `src/` and rebuild instead of editing generated files 
 - A code editor such as Visual Studio Code.
 - [Git](https://git-scm.com/) — only needed if you want to clone the repository.
 
-The project is frontend-only. npm installs the TypeScript compiler and builds the browser JavaScript.
+The browser project is frontend-only; server-side code belongs in `backend/` for Series 2. In `frontend/`, npm installs the TypeScript compiler and builds the browser JavaScript.
 
 ### Step 1 — Get the project
 
@@ -177,7 +192,7 @@ Alternatively, download the repository as a ZIP from GitHub and extract it.
 
 ### Step 2 — Install and build
 
-Run these commands from the project folder:
+Run these commands from the `frontend/` folder:
 
 ```bash
 npm install
@@ -188,7 +203,7 @@ Use `npm run watch` to rebuild automatically while editing, or `npm run typechec
 
 ### Step 3 — Open the project
 
-Serve `index.html` through a local development server, as described in the next section.
+Serve `frontend/index.html` through a local development server, as described in the next section.
 
 ## How to Run the Project
 
@@ -196,13 +211,13 @@ Build the TypeScript source first, then serve the project over HTTP so the brows
 
 ### Option A — Open the file in your browser
 
-Use the VS Code Live Server or Live Preview extension and open its local URL. Opening `index.html` with a `file://` URL may block module imports.
+Use the VS Code Live Server or Live Preview extension and open its local URL. Opening `frontend/index.html` with a `file://` URL may block module imports.
 
 ### Option B — Preview it in VS Code
 
 1. Open the project folder in Visual Studio Code.
 2. Install the **Live Preview** extension (`ms-vscode.live-server`) from the Extensions panel.
-3. Right-click `index.html` in the Explorer and choose **Show Preview**, or run **Live Preview: Show Preview (Internal)** from the Command Palette (`Ctrl+Shift+P`).
+3. Right-click `frontend/index.html` in the Explorer and choose **Show Preview**, or run **Live Preview: Show Preview (Internal)** from the Command Palette (`Ctrl+Shift+P`).
 4. The page opens in an embedded browser inside VS Code and refreshes when you save changes.
 
 This option is convenient while developing, because you can edit the HTML and see the result without leaving the editor.
@@ -240,7 +255,7 @@ The project is built incrementally. The table shows the completed milestone for 
 The page is divided into meaningful regions using `header`, `main`, `section`, and `footer`. The form uses `label` elements linked to inputs by `for` and `id`, an appropriate `input type="date"`, a `select`/radio controls for priority, and a `required` attribute for the title. This provides structure, accessibility, and built-in validation without any styling or scripting.
 
 **Day 2 — CSS (complete)**
-A stylesheet (`styles.css`) is connected to `index.html`. It establishes a design token system using CSS custom properties (`:root`), two-column card layout, responsive containers, priority badges matching the concept design, interactive hover and active states, accessible focus indicators, and mobile adaptations.
+A stylesheet (`frontend/css/styles.css`) is connected to `frontend/index.html`. It establishes a design token system using CSS custom properties (`:root`), two-column card layout, responsive containers, priority badges matching the concept design, interactive hover and active states, accessible focus indicators, and mobile adaptations.
 
 **Day 3 — JavaScript (complete)**
 Interactive logic was introduced in JavaScript and is now maintained in typed TypeScript modules. The app validates form input, renders task cards with DOM methods, toggles completion, deletes tasks, and updates the empty state.
@@ -249,7 +264,7 @@ Interactive logic was introduced in JavaScript and is now maintained in typed Ty
 Tasks are structured objects stored in an array. The app serialises that array as JSON in Local Storage, restores it on load, and saves after additions, completion changes, and deletions. Parsing and storage operations are guarded so malformed data or storage errors do not stop the app from opening.
 
 **Day 5 — TypeScript (complete)**
-The application logic is written in TypeScript across `src/task.ts`, `src/task-manager.ts`, and `src/main.ts`. Strict checks validate the task interfaces, class methods, form values, and DOM interactions; `npm run build` emits browser modules in `dist/`.
+The application logic is written in TypeScript across `frontend/src/task.ts`, `frontend/src/task-manager.ts`, and `frontend/src/main.ts`. Strict checks validate the task interfaces, class methods, form values, and DOM interactions; `npm run build` emits browser modules in `frontend/dist/`.
 
 > The complete five-day project is reflected in the current code.
 
@@ -306,7 +321,7 @@ This repository is a learning project, and contributions that support that goal 
 ### Suggested practice exercises
 
 - Recreate the header and form from the concept image using only semantic HTML.
-- On Day 2, style one section at a time and compare it with `images/concept.png`.
+- On Day 2, style one section at a time and compare it with `frontend/assets/images/concept.png`.
 - On Day 3, add a task to the list before looking at the reference solution.
 - On Day 4, save tasks, reload the page, and confirm they return.
 - On Day 5, add types to a single function first, then expand outward.
