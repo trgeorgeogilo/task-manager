@@ -1,23 +1,8 @@
 <?php
-$tasks = [
-	"Open a bank account",
-	"Register a business",
-	"Wash dishes"
-];
-?>
-<html>
-<head></head>
-<body>
-	<?php
-	echo "<h1>Welcome to php lesson</h1>";
-	?>
-	<h2>Tasks</h2>
-	<ol>
-		<?php
-		for($i=0;$i<3;$i++){
-			echo "<li>".$tasks[$i]."</li>\n";
-		}
-		?>
-	</ol>
-</body>
-</html>
+
+$applicationName = "Personal Task Manager";
+$series = "Series 2A: Backend Development with PHP";
+
+echo "<h1>$applicationName</h1>";
+echo "<p>Welcome to $series</p>";
+echo "<p>Our backend development journey starts here!</p>";
